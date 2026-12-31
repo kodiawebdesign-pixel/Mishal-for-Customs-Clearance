@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearFlow ERP — مشعل للتخليص الجمركي والتصدير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--navy:#16213e;--navy2:#1e2d52;--navy3:#2a3a5c;
+--gold:#d4a24e;--gold2:#e8c88a;--gold3:#b8862e;
+--bg:#f4f6fb;--card:#fff;
+--text:#16213e;--muted:#6b7a99;--border:#e5eaf2;
+--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--info:#3b82f6;
+--r:14px;
+--sh:0 4px 20px rgba(22,33,62,.08);
+--shL:0 16px 48px rgba(22,33,62,.16);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+svg{width:20px;height:20px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes slideR{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+.app{display:flex;min-height:100vh}
+.sidebar{width:260px;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;position:fixed;height:100vh;top:0;right:0;z-index:100;display:flex;flex-direction:column;box-shadow:-4px 0 30px rgba(0,0,0,.08);transition:transform .3s ease}
+.sidebar-brand{padding:24px 20px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:12px}
+.brand-logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold3));display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--navy);font-size:20px;box-shadow:0 4px 14px rgba(212,162,78,.4)}
+.brand-text h1{font-size:16px;font-weight:800;color:#fff;line-height:1.2}
+.brand-text p{font-size:11px;color:var(--gold2);font-weight:500}
+.sidebar-nav{flex:1;padding:16px 12px;overflow-y:auto}
+.nav-label{font-size:11px;letter-spacing:1px;color:rgba(255,255,255,.4);padding:12px 12px 6px;font-weight:700}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;color:rgba(255,255,255,.75);cursor:pointer;transition:all .2s;font-weight:600;font-size:14px;margin-bottom:4px;border:none;background:none;width:100%;text-align:right;font-family:inherit}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff;transform:translateX(-2px)}
+.nav-item.active{background:linear-gradient(135deg,rgba(212,162,78,.2),rgba(212,162,78,.1));color:var(--gold2);box-shadow:inset 3px 0 0 var(--gold)}
+.nav-badge{margin-right:auto;background:var(--danger);color:#fff;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700}
+.sidebar-footer{padding:16px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold3));display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy);font-size:14px}
+.user-info{flex:1;overflow:hidden}
+.user-info p{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-info span{font-size:11px;color:var(--gold2)}
+
+.main{flex:1;margin-right:260px;min-width:0;transition:margin-right .3s}
+.topbar{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:50}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--text);padding:6px}
+.topbar-title{font-size:18px;font-weight:800;color:var(--text);flex:1}
+.topbar-title span{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.content{padding:28px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;border:none;transition:all .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--navy);box-shadow:0 4px 14px rgba(212,162,78,.35)}
+.btn-primary:hover{box-shadow:0 6px 20px rgba(212,162,78,.5);transform:translateY(-1px)}
+.btn-dark{background:var(--navy);color:#fff}.btn-dark:hover{background:var(--navy3)}
+.btn-ghost{background:#fff;color:var(--text);border:1px solid var(--border)}.btn-ghost:hover{background:var(--bg);border-color:var(--gold)}
+.btn-danger{background:var(--danger);color:#fff}.btn-danger:hover{background:#dc2626}
+.btn-success{background:var(--success);color:#fff}.btn-success:hover{background:#059669}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:8px}
+.btn-icon{padding:8px;border-radius:8px;background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn-icon:hover{background:var(--bg);color:var(--text)}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:22px;animation:fadeUp .4s ease}
+.card-title{font-size:16px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card-title svg{color:var(--gold)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px}
+.stat-card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--sh);position:relative;overflow:hidden;animation:fadeUp .4s ease;transition:transform .25s,box-shadow .25s}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shL)}
+.stat-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:var(--gold)}
+.stat-card.blue::before{background:var(--info)}
+.stat-card.green::before{background:var(--success)}
+.stat-card.red::before{background:var(--danger)}
+.stat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;background:rgba(212,162,78,.15);color:var(--gold3)}
+.stat-icon svg{width:22px;height:22px}
+.stat-icon.blue{background:rgba(59,130,246,.15);color:var(--info)}
+.stat-icon.green{background:rgba(16,185,129,.15);color:var(--success)}
+.stat-icon.red{background:rgba(239,68,68,.15);color:var(--danger)}
+.stat-value{font-size:30px;font-weight:900;line-height:1;color:var(--text)}
+.stat-label{font-size:13px;color:var(--muted);margin-top:6px;font-weight:600}
+
+.table-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead{background:var(--bg)}
+th{padding:14px 12px;text-align:right;font-weight:800;color:var(--navy);font-size:13px;white-space:nowrap;border-bottom:2px solid var(--border)}
+td{padding:14px 12px;border-bottom:1px solid var(--border);color:var(--text)}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:var(--bg)}
+tbody tr:last-child td{border-bottom:none}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-success{background:rgba(16,185,129,.12);color:#059669}
+.badge-warning{background:rgba(245,158,11,.12);color:#b45309}
+.badge-danger{background:rgba(239,68,68,.12);color:#b91c1c}
+.badge-info{background:rgba(59,130,246,.12);color:#1d4ed8}
+.badge-muted{background:var(--bg);color:var(--muted)}
+
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:4px}
+label .req{color:var(--danger)}
+input,select,textarea{padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:14px;color:var(--text);background:#fff;transition:all .2s;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,162,78,.15)}
+textarea{resize:vertical;min-height:80px}
+.field-hint{font-size:11px;color:var(--muted)}
+
+.tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:2px solid var(--border);flex-wrap:wrap}
+.tab{padding:10px 18px;background:none;border:none;font-family:inherit;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;display:flex;align-items:center;gap:6px}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--gold3);border-bottom-color:var(--gold)}
+.tab .count{background:var(--danger);color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;font-weight:700}
+
+.stepper{display:flex;gap:8px;margin-bottom:24px;overflow-x:auto;padding-bottom:4px}
+.step{flex:1;min-width:150px;padding:14px;border-radius:12px;background:#fff;border:2px solid var(--border);display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .2s}
+.step:hover{border-color:var(--gold2)}
+.step.active{border-color:var(--gold);background:rgba(212,162,78,.05);box-shadow:0 4px 16px rgba(212,162,78,.15)}
+.step.done{border-color:var(--success);background:rgba(16,185,129,.04)}
+.step-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:var(--bg);color:var(--muted);flex-shrink:0}
+.step.active .step-num{background:var(--gold);color:var(--navy)}
+.step.done .step-num{background:var(--success);color:#fff}
+.step-text{font-size:13px;font-weight:700;color:var(--text);line-height:1.3}
+.step-text small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(22,33,62,.5);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;animation:fade .2s ease}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:720px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shL);animation:pop .3s cubic-bezier(.34,1.56,.64,1)}
+.modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1;border-radius:18px 18px 0 0}
+.modal-header h3{font-size:17px;font-weight:800}
+.modal-body{padding:24px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-start;position:sticky;bottom:0;background:#fff;border-radius:0 0 18px 18px}
+
+.toast-container{position:fixed;bottom:24px;left:24px;z-index:300;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--navy);color:#fff;padding:14px 20px;border-radius:12px;box-shadow:var(--shL);font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;animation:slideR .3s ease;min-width:260px}
+.toast.success{background:var(--success)}
+.toast.error{background:var(--danger)}
+.toast.warning{background:var(--warning)}
+
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty svg{width:64px;height:64px;margin-bottom:16px;color:var(--border)}
+.empty h3{font-size:17px;font-weight:800;color:var(--text);margin-bottom:8px}
+.empty p{font-size:14px;max-width:400px;margin:0 auto}
+
+.alert{padding:14px 18px;border-radius:12px;display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;font-size:14px;font-weight:600}
+.alert-warning{background:rgba(245,158,11,.1);color:#92400e;border:1px solid rgba(245,158,11,.3)}
+.alert-danger{background:rgba(239,68,68,.08);color:#991b1b;border:1px solid rgba(239,68,68,.25)}
+.alert-info{background:rgba(59,130,246,.08);color:#1e40af;border:1px solid rgba(59,130,246,.25)}
+.alert svg{flex-shrink:0;margin-top:2px}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+.section-head h2{font-size:22px;font-weight:900;color:var(--text)}
+.section-head p{font-size:13px;color:var(--muted);margin-top:2px}
+
+.search-box{position:relative;flex:1;max-width:360px}
+.search-box svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-box input{padding-right:44px;background:#fff}
+
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.detail-item{padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--border)}
+.detail-item .label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.5px;margin-bottom:4px}
+.detail-item .value{font-size:14px;font-weight:700;color:var(--text);word-break:break-word}
+.detail-item .value.empty-val{color:var(--muted);font-weight:500;font-style:italic}
+
+.check{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;user-select:none}
+.check input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold);cursor:pointer}
+
+.flex{display:flex}.items-center{align-items:center}.gap-2{gap:8px}.gap-3{gap:12px}
+.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mb-3{margin-bottom:12px}.mb-4{margin-bottom:16px}
+.text-muted{color:var(--muted)}.text-sm{font-size:13px}
+
+@media(max-width:900px){
+.sidebar{transform:translateX(100%)}
+.sidebar.open{transform:translateX(0)}
+.main{margin-right:0}
+.menu-toggle{display:block}
+.content{padding:20px 16px}
+.topbar{padding:12px 16px}
+.stats-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+.stats-grid{grid-template-columns:1fr}
+.section-head{flex-direction:column;align-items:flex-start}
+.form-grid{grid-template-columns:1fr}
+}
+@media print{
+.sidebar,.topbar,.btn,.tabs{display:none!important}
+.main{margin-right:0}
+.content{padding:0}
+.card{box-shadow:none;border:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <div class="topbar" id="topbar"></div>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="toast-container" id="toasts"></div>
+<script>
+// ==================== ICONS ====================
+const svg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I = {
+  dashboard: svg('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),
+  shipments: svg('<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>'),
+  followups: svg('<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>'),
+  statements: svg('<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>'),
+  tax: svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>'),
+  report: svg('<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/>'),
+  menu: svg('<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'),
+  plus: svg('<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>'),
+  close: svg('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'),
+  check: svg('<polyline points="20 6 9 17 4 12"/>'),
+  search: svg('<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>'),
+  edit: svg('<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>'),
+  trash: svg('<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'),
+  eye: svg('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'),
+  alert: svg('<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'),
+  clock: svg('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'),
+  calendar: svg('<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>'),
+  check_circle: svg('<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'),
+};
+
+// ==================== CONSTANTS ====================
+const STORAGE_KEY = 'clearflow_db_v3';
+const NEEDS126 = ['تصدير مؤقت', 'إعادة تصدير'];
+const CUSTOMS_SYSTEMS = ['تصدير نهائي', 'تصدير مؤقت', 'إعادة تصدير', 'منطقة حرة'];
+const SHIPPING_TYPES = ['FCL', 'LCL', 'بري', 'جوي'];
+const PORTS = ['الإسكندرية', 'دمياط', 'نويبع', 'بورسعيد', 'السخنة'];
+const COUNTRIES = ['السعودية', 'الإمارات', 'العراق', 'الأردن', 'الكويت', 'قطر', 'ليبيا', 'عمان', 'البحرين'];
+const AGENTS = ['أطلس للتخليص', 'الفارس للخدمات الجمركية', 'النجم الساطع'];
+const AGENCIES = ['ميرسك لاين', 'CMA CGM', 'Hapag-Lloyd', 'إيفرجرين'];
+const BROKERS = ['أحمد المستخلص', 'خالد المستخلص', 'محمود المستخلص'];
+const CLIENTS = ['المجموعة الهندسية', 'شركة النيل للتجارة', 'مصنع الشرق للأثاث', 'شركة الدلتا للصناعات', 'المصرية للتصدير'];
+
+// ==================== HELPERS ====================
+const isoDaysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().split('T')[0]; };
+const todayISO = () => new Date().toISOString().split('T')[0];
+const uid = () => 'id_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => s == null ? '' : String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const daysSince = d => { if (!d) return 0; const x = new Date(d); return isNaN(x) ? 0 : Math.floor((Date.now() - x.getTime()) / 86400000); };
+const fmtDate = d => { if (!d) return '—'; const x = new Date(d); return isNaN(x) ? d : x.toLocaleDateString('ar-EG', {year:'numeric', month:'short', day:'numeric'}); };
+const fmtMoney = n => (Number(n) || 0).toLocaleString('ar-EG') + ' ج.م';
+
+// ==================== SEED ====================
+const SEED = [
+  {
+    id: 'sh1', ucr: '12345678901234', fileDate: isoDaysAgo(20), client: 'المجموعة الهندسية',
+    certNumber: '46/2026/001', certDate: isoDaysAgo(15), agent: 'أطلس للتخليص', agency: 'ميرسك لاين',
+    permit: 'بوصلة 54321', clientInvoice: 'INV-2026-001', port: 'الإسكندرية', country: 'السعودية',
+    goods: 'أدوات صحية - 5 طن', customsSystem: 'تصدير نهائي', shippingType: 'FCL',
+    containers: '2 حاوية 40 قدم', broker: 'أحمد المستخلص', loadingDate: isoDaysAgo(8),
+    clientNotes: 'يرجى المراجعة السريعة',
+    originCert: { number: 'ORG-001', date: isoDaysAgo(5), attachment: null },
+    agriCert: { number: 'AGR-001', date: isoDaysAgo(5), attachment: null },
+    billOfLading: { number: 'BL-001', data: 'بوليصة شحن معتمدة', attachment: null },
+    photocopyApproved: false, photocopyDate: null, photocopyAttachment: null,
+    form126Confirmed: false, form126Required: false, status: 'open',
+    statement: { items: [
+      { id: 'i1', name: 'خدمة تخليص جمركي', amount: 5000, isTax: true, eInvoice: 'EINV-2026-0001' },
+      { id: 'i2', name: 'أرضيات الميناء', amount: 1200, isTax: false, eInvoice: '' }
+    ]},
+    createdAt: isoDaysAgo(20)
+  },
+  {
+    id: 'sh2', ucr: '98765432109876', fileDate: isoDaysAgo(25), client: 'شركة النيل للتجارة',
+    certNumber: '46/2025/045', certDate: isoDaysAgo(20), agent: '', agency: 'CMA CGM',
+    permit: 'بوصلة 98765', clientInvoice: 'INV-2025-089', port: 'دمياط', country: 'العراق',
+    goods: 'منسوجات قطنية', customsSystem: 'تصدير مؤقت', shippingType: 'LCL',
+    containers: '1 عربية', broker: 'خالد المستخلص', loadingDate: isoDaysAgo(12),
+    clientNotes: '',
+    originCert: null, agriCert: null, billOfLading: null,
+    photocopyApproved: false, photocopyDate: null, photocopyAttachment: null,
+    form126Confirmed: false, form126Required: true, status: 'open',
+    statement: { items: [] }, createdAt: isoDaysAgo(25)
+  },
+  {
+    id: 'sh3', ucr: '11223344556677', fileDate: isoDaysAgo(10), client: 'مصنع الشرق للأثاث',
+    certNumber: '46/2026/007', certDate: isoDaysAgo(8), agent: 'أطلس للتخليص', agency: 'Hapag-Lloyd',
+    permit: 'بوصلة 11111', clientInvoice: 'INV-2026-007', port: 'نويبع', country: 'الأردن',
+    goods: 'أثاث خشبي', customsSystem: 'تصدير نهائي', shippingType: 'بري',
+    containers: '3 عربية', broker: 'محمود المستخلص', loadingDate: isoDaysAgo(3),
+    clientNotes: 'شحنة عاجلة',
+    originCert: null, agriCert: null, billOfLading: null,
+    photocopyApproved: false, photocopyDate: null, photocopyAttachment: null,
+    form126Confirmed: false, form126Required: false, status: 'open',
+    statement: { items: [] }, createdAt: isoDaysAgo(10)
+  },
+  {
+    id: 'sh4', ucr: '55667788990011', fileDate: isoDaysAgo(30), client: 'شركة الدلتا للصناعات',
+    certNumber: '46/2025/020', certDate: isoDaysAgo(28), agent: 'الفارس للخدمات الجمركية', agency: 'إيفرجرين',
+    permit: 'بوصلة 22222', clientInvoice: 'INV-2025-020', port: 'بورسعيد', country: 'الإمارات',
+    goods: 'مواد بناء', customsSystem: 'تصدير نهائي', shippingType: 'FCL',
+    containers: '1 حاوية 20 قدم', broker: 'أحمد المستخلص', loadingDate: isoDaysAgo(22),
+    clientNotes: '',
+    originCert: { number: 'ORG-020', date: isoDaysAgo(24), attachment: null },
+    agriCert: { number: 'AGR-020', date: isoDaysAgo(24), attachment: null },
+    billOfLading: { number: 'BL-020', data: 'بوليصة معتمدة', attachment: null },
+    photocopyApproved: true, photocopyDate: isoDaysAgo(18), photocopyAttachment: null,
+    form126Confirmed: false, form126Required: false, status: 'closed',
+    statement: { items: [
+      { id: 'i1', name: 'خدمة تخليص', amount: 7000, isTax: true, eInvoice: 'EINV-2025-0020' }
+    ]},
+    createdAt: isoDaysAgo(30)
+  }
+];
+
+// ==================== DB ====================
+let db = loadDB();
+let state = {
+  view: 'dashboard',
+  detailId: null,
+  wizard: null,
+  followTab: 'origin',
+  search: '',
+  modal: null
+};
+
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { shipments: JSON.parse(JSON.stringify(SEED)) };
+}
+function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+function getShipment(id) { return db.shipments.find(s => s.id === id); }
+function requiresForm126(s) { return NEEDS126.includes(s.customsSystem); }
+function needs126Confirm(s) { return requiresForm126(s) && !s.form126Confirmed; }
+
+function stageComplete(s) {
+  const s1 = !!(s.ucr && s.fileDate && s.client);
+  const s2 = !!(s.certNumber && s.certDate);
+  const s3 = !!(s.originCert?.number && s.originCert?.date && s.agriCert?.number && s.agriCert?.date);
+  return { s1, s2, s3, all: s1 && s2 && s3 };
+}
+
+function getOriginFollowups() {
+  return db.shipments.filter(s => s.status !== 'closed' && s.certDate && daysSince(s.certDate) > 3 && !stageComplete(s).s3);
+}
+function getPhotocopyFollowups() {
+  return db.shipments.filter(s => s.status !== 'closed' && s.certDate && daysSince(s.certDate) > 9 && !s.photocopyApproved);
+}
+function get126Followups() { return db.shipments.filter(s => needs126Confirm(s)); }
+function countFollowups() { return getOriginFollowups().length + getPhotocopyFollowups().length + get126Followups().length; }
+
+function getFollowupAlerts() {
+  const a = [];
+  getOriginFollowups().forEach(s => a.push({type:'warning', title:`شهادة ${s.certNumber} — متابعة المنشأ والزراعة`, desc:`مر ${daysSince(s.certDate)} يوم من فتح الشهادة ولم يتم إدخال شهادة المنشأ والزراعة`}));
+  getPhotocopyFollowups().forEach(s => a.push({type:'warning', title:`شهادة ${s.certNumber} — متابعة الصورة الضوئية`, desc:`مر ${daysSince(s.certDate)} يوم من فتح الشهادة ولم يتم اعتماد الصورة الضوئية`}));
+  get126Followups().forEach(s => a.push({type:'danger', title:`شهادة ${s.certNumber} — استمارة 126 ك م`, desc:'مطلوب تأكيد الاستمارة قبل إغلاق الشحنة'}));
+  return a;
+}
+
+function statusBadge(s) {
+  if (s.status === 'closed') return '<span class="badge badge-success">مغلقة</span>';
+  if (needs126Confirm(s)) return '<span class="badge badge-danger">بانتظار استمارة 126</span>';
+  const st = stageComplete(s);
+  if (st.all) return '<span class="badge badge-warning">جاهزة للإغلاق</span>';
+  if (st.s2) return '<span class="badge badge-info">المرحلة 3</span>';
+  if (st.s1) return '<span class="badge badge-muted">المرحلة 2</span>';
+  return '<span class="badge badge-muted">المرحلة 1</span>';
+}
+
+function stageProgress(s) {
+  const st = stageComplete(s);
+  let n = 0;
+  if (st.s1) n = 1;
+  if (st.s2) n = 2;
+  if (st.s3) n = 3;
+  if (s.photocopyApproved) n = 4;
+  const dots = [1,2,3,4].map(i => `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${i<=n?'var(--success)':'var(--border)'};margin-left:3px"></span>`).join('');
+  return `<div style="display:flex;align-items:center;gap:6px">${dots}<span class="text-sm text-muted">${n}/4</span></div>`;
+}
+
+function emptyState(title, desc, icon) {
+  return `<div class="empty">${icon||I.shipments}<h3>${title}</h3><p>${desc}</p></div>`;
+}
+
+// ==================== TOAST ====================
+function toast(msg, type='success') {
+  const c = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `${I.check}<span>${esc(msg)}</span>`;
+  c.appendChild(el);
+  setTimeout(() => {
+    el.style.transition = 'opacity .3s, transform .3s';
+    el.style.opacity = '0'; el.style.transform = 'translateX(20px)';
+    setTimeout(() => el.remove(), 300);
+  }, 3000);
+}
+
+// ==================== RENDER ====================
+function render() { renderSidebar(); renderTopbar(); renderContent(); }
+
+function renderSidebar() {
+  const f = countFollowups();
+  const nav = [
+    { id: 'dashboard', label: 'لوحة التحكم', icon: I.dashboard },
+    { id: 'shipments', label: 'الشحنات', icon: I.shipments, badge: db.shipments.length },
+    { id: 'followups', label: 'المتابعات', icon: I.followups, badge: f || 0, danger: true },
+    { id: 'statements', label: 'المطالبات المالية', icon: I.statements },
+    { id: 'tax-report', label: 'المطالبات الضريبية', icon: I.tax },
+    { id: 'tracking-report', label: 'تقرير متابعة الشحنات', icon: I.report },
+  ];
+  document.getElementById('sidebar').innerHTML = `
+    <div class="sidebar-brand">
+      <div class="brand-logo">م</div>
+      <div class="brand-text"><h1>ClearFlow ERP</h1><p>مشعل للتخليص الجمركي</p></div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-label">القائمة الرئيسية</div>
+      ${nav.map(n => `
+        <button class="nav-item ${state.view === n.id ? 'active' : ''}" onclick="nav('${n.id}')">
+          ${n.icon}<span>${n.label}</span>
+          ${n.badge ? `<span class="nav-badge">${n.badge}</span>` : ''}
+        </button>
+      `).join('')}
+    </div>
+    <div class="sidebar-footer">
+      <div class="avatar">أ</div>
+      <div class="user-info"><p>أحمد المدير</p><span>مدير النظام</span></div>
+    </div>
+  `;
+}
+
+function renderTopbar() {
+  const titles = {
+    dashboard: ['لوحة التحكم', 'نظرة عامة على النظام'],
+    shipments: ['الشحنات', 'إدارة شحنات الصادر'],
+    wizard: ['إنشاء شحنة', 'إدخال بيانات الشحنة الجديدة'],
+    'shipment-detail': ['تفاصيل الشحنة', 'عرض بيانات الشحنة'],
+    followups: ['المتابعات التشغيلية', 'شاشات المتابعة التلقائية'],
+    statements: ['المطالبات المالية', 'إدارة المطالبات والفواتير'],
+    'tax-report': ['المطالبات الضريبية', 'تقرير الخدمات الضريبية'],
+    'tracking-report': ['تقرير متابعة الشحنات', '13 عمود تفصيلي']
+  };
+  const t = titles[state.view] || ['', ''];
+  document.getElementById('topbar').innerHTML = `
+    <button class="menu-toggle" onclick="toggleSidebar()">${I.menu}</button>
+    <div class="topbar-title">${t[0]}<span>${t[1]}</span></div>
+    <button class="btn btn-primary" onclick="startWizard()">${I.plus} شحنة جديدة</button>
+  `;
+}
+
+function renderContent() {
+  const c = document.getElementById('content');
+  const v = state.view;
+  if (v === 'dashboard') c.innerHTML = viewDashboard();
+  else if (v === 'shipments') c.innerHTML = viewShipments();
+  else if (v === 'wizard') c.innerHTML = state.wizard ? viewWizard() : (state.view='shipments', viewShipments());
+  else if (v === 'shipment-detail') c.innerHTML = viewShipmentDetail();
+  else if (v === 'followups') c.innerHTML = viewFollowups();
+  else if (v === 'statements') c.innerHTML = viewStatements();
+  else if (v === 'tax-report') c.innerHTML = viewTaxReport();
+  else if (v === 'tracking-report') c.innerHTML = viewTrackingReport();
+  else c.innerHTML = viewDashboard();
+}
+
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+function nav(v) { state.view = v; state.sidebarOpen = false; window.scrollTo(0,0); render(); }
+
+// ==================== DASHBOARD ====================
+function viewDashboard() {
+  const total = db.shipments.length;
+  const open = db.shipments.filter(s => s.status !== 'closed').length;
+  const closed = db.shipments.filter(s => s.status === 'closed').length;
+  const f = countFollowups();
+  const recent = [...db.shipments].sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||'')).slice(0, 5);
+  const alerts = getFollowupAlerts();
+
+  return `
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">${I.shipments}</div><div class="stat-value">${total}</div><div class="stat-label">إجمالي الشحنات</div></div>
+      <div class="stat-card blue"><div class="stat-icon blue">${I.clock}</div><div class="stat-value">${open}</div><div class="stat-label">شحنات مفتوحة</div></div>
+      <div class="stat-card green"><div class="stat-icon green">${I.check_circle}</div><div class="stat-value">${closed}</div><div class="stat-label">شحنات مغلقة</div></div>
+      <div class="stat-card red"><div class="stat-icon red">${I.alert}</div><div class="stat-value">${f}</div><div class="stat-label">متابعات نشطة</div></div>
+    </div>
+
+    ${alerts.length ? `
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-title">${I.alert} تنبيهات المتابعة العاجلة</div>
+        ${alerts.slice(0,3).map(a => `
+          <div class="alert alert-${a.type}" style="margin-bottom:10px">
+            ${I.alert}
+            <div style="flex:1"><div>${a.title}</div><div style="font-size:12px;font-weight:500;margin-top:2px">${a.desc}</div></div>
+            <button class="btn btn-sm btn-dark" onclick="nav('followups')">متابعة</button>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+
+    <div class="card">
+      <div class="section-head">
+        <div><h2 style="font-size:18px">أحدث الشحنات</h2><p class="text-sm text-muted">آخر 5 شحنات مسجلة</p></div>
+        <button class="btn btn-ghost btn-sm" onclick="nav('shipments')">عرض الكل</button>
+      </div>
+      ${recent.length ? `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>رقم الشهادة</th><th>العميل / الوكيل</th><th>الدولة</th><th>تاريخ الشهادة</th><th>الحالة</th><th></th></tr></thead>
+            <tbody>
+              ${recent.map(s => `
+                <tr>
+                  <td><strong>${esc(s.certNumber || '—')}</strong></td>
+                  <td>${esc(s.agent ? s.agent + ' / ' + s.client : s.client || '—')}</td>
+                  <td>${esc(s.country || '—')}</td>
+                  <td>${fmtDate(s.certDate)}</td>
+                  <td>${statusBadge(s)}</td>
+                  <td><button class="btn btn-sm btn-ghost" onclick="viewShipment('${s.id}')">${I.eye}</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : emptyState('لا توجد شحنات', 'ابدأ بإضافة أول شحنة صادر')}
+    </div>
+  `;
+}
+
+// ==================== SHIPMENTS LIST ====================
+function viewShipments() {
+  let list = [...db.shipments];
+  if (state.search) {
+    const q = state.search.toLowerCase();
+    list = list.filter(s =>
+      (s.certNumber||'').toLowerCase().includes(q) ||
+      (s.client||'').toLowerCase().includes(q) ||
+      (s.agent||'').toLowerCase().includes(q) ||
+      (s.ucr||'').includes(q) ||
+      (s.country||'').toLowerCase().includes(q)
+    );
+  }
+  list.sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||''));
+
+  return `
+    <div class="section-head">
+      <div><h2>الشحنات</h2><p class="text-sm text-muted">إدارة جميع شحنات الصادر (${db.shipments.length})</p></div>
+      <div class="flex gap-2 items-center">
+        <div class="search-box">${I.search}<input type="text" placeholder="بحث برقم الشهادة أو العميل..." value="${esc(state.search)}" oninput="state.search=this.value;renderContent()"></div>
+        <button class="btn btn-primary" onclick="startWizard()">${I.plus} شحنة جديدة</button>
+      </div>
+    </div>
+    ${list.length ? `
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-wrap" style="border:none;border-radius:0">
+          <table>
+            <thead><tr>
+              <th>رقم الشهادة</th><th>UCR</th><th>العميل / الوكيل</th><th>الدولة</th>
+              <th>ميناء الشحن</th><th>تاريخ الشهادة</th><th>المرحلة</th><th>الحالة</th><th></th>
+            </tr></thead>
+            <tbody>
+              ${list.map(s => `
+                <tr>
+                  <td><strong>${esc(s.certNumber || '—')}</strong></td>
+                  <td class="text-sm">${esc(s.ucr || '—')}</td>
+                  <td>${esc(s.agent ? s.agent + ' / ' + s.client : s.client || '—')}</td>
+                  <td>${esc(s.country || '—')}</td>
+                  <td>${esc(s.port || '—')}</td>
+                  <td class="text-sm">${fmtDate(s.certDate)}</td>
+                  <td>${stageProgress(s)}</td>
+                  <td>${statusBadge(s)}</td>
+                  <td><div class="flex gap-2">
+                    <button class="btn btn-sm btn-ghost" onclick="viewShipment('${s.id}')" title="عرض">${I.eye}</button>
+                    <button class="btn btn-sm btn-ghost" onclick="editShipment('${s.id}')" title="تعديل">${I.edit}</button>
+                  </div></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ` : `<div class="card">${emptyState('لا توجد نتائج', 'لم يتم العثور على شحنات مطابقة')}</div>`}
+  `;
+}
+
+// ==================== WIZARD ====================
+function newShipmentData() {
+  return {
+    ucr: '', fileDate: todayISO(), client: '',
+    certNumber: '', certDate: '', agent: '', agency: '', permit: '',
+    clientInvoice: '', port: '', country: '', goods: '',
+    customsSystem: '', shippingType: '', containers: '', broker: '', loadingDate: '', clientNotes: '',
+    originCert: { number: '', date: '', attachment: null },
+    agriCert: { number: '', date: '', attachment: null },
+    billOfLading: { number: '', data: '', attachment: null },
+    photocopyApproved: false, photocopyDate: '', photocopyAttachment: null,
+    form126Confirmed: false, form126Required: false, status: 'open',
+    statement: { items: [] }
+  };
+}
+
+function startWizard() {
+  state.wizard = { step: 1, editId: null, data: newShipmentData() };
+  state.view = 'wizard';
+  window.scrollTo(0,0);
+  render();
+}
+
+function editShipment(id) {
+  const s = getShipment(id);
+  if (!s) return;
+  state.wizard = { step: 1, editId: id, data: JSON.parse(JSON.stringify(s)) };
+  state.view = 'wizard';
+  window.scrollTo(0,0);
+  render();
+}
+
+function cancelWizard() { state.wizard = null; nav('shipments'); }
+
+function wizardSet(field, value) { state.wizard.data[field] = value; }
+function wizardSetNested(group, field, value) {
+  if (!state.wizard.data[group]) state.wizard.data[group] = {};
+  state.wizard.data[group][field] = value;
+}
+
+function wizardStep(n) {
+  const w = state.wizard, d = w.data;
+  if (n > w.step) {
+    if (w.step === 1 && !validateStep(1)) return;
+    if (w.step === 2 && !validateStep(2)) return;
+  }
+  if (n === 4) {
+    const st = stageComplete(d);
+    if (!st.all) { toast('أكمل المراحل 1-3 أولاً', 'error'); return; }
+    if (needs126Confirm(d)) { toast('أكد استمارة 126 ك م أولاً', 'error'); return; }
+  }
+  w.step = n;
+  window.scrollTo(0,0);
+  renderContent();
+}
+
+function wizardNext() {
+  if (!validateStep(state.wizard.step)) return;
+  if (state.wizard.step < 4) {
+    state.wizard.step++;
+    window.scrollTo(0,0);
+    renderContent();
+  }
+}
+
+function validateStep(step) {
+  const d = state.wizard.data;
+  if (step === 1) {
+    if (!/^\d{14}$/.test(d.ucr)) { toast('رقم UCR يجب أن يكون 14 رقمًا بالضبط', 'error'); return false; }
+    if (db.shipments.some(s => s.ucr === d.ucr && s.id !== state.wizard.editId)) { toast('رقم UCR مستخدم بالفعل', 'error'); return false; }
+    if (!d.fileDate) { toast('تاريخ فتح الملف مطلوب', 'error'); return false; }
+    if (!d.client) { toast('اسم العميل مطلوب', 'error'); return false; }
+    return true;
+  }
+  if (step === 2) {
+    if (!d.certNumber) { toast('رقم الشهادة (46) مطلوب', 'error'); return false; }
+    if (!d.certDate) { toast('تاريخ الشهادة مطلوب', 'error'); return false; }
+    return true;
+  }
+  return true;
+}
+
+function viewWizard() {
+  const w = state.wizard, d = w.data;
+  if (!w) return '';
+  const st = stageComplete(d);
+  const steps = [
+    { n: 1, label: 'فتح الملف', desc: 'UCR والعميل', done: st.s1 },
+    { n: 2, label: 'رقم 46', desc: 'الشهادة الجمركية', done: st.s2 },
+    { n: 3, label: 'المنشأ والزراعة', desc: 'الشهادات والبوليصة', done: st.s3 },
+    { n: 4, label: 'الصورة الضوئية', desc: 'إغلاق الشهادة', done: d.photocopyApproved }
+  ];
+  return `
+    <div class="section-head">
+      <div><h2>${w.editId ? 'تعديل شحنة' : 'شحنة جديدة'}</h2><p class="text-sm text-muted">${w.editId ? 'تحديث بيانات الشحنة' : 'أدخل بيانات الشحنة على مراحل'}</p></div>
+      <button class="btn btn-ghost" onclick="cancelWizard()">${I.close} إلغاء</button>
+    </div>
+    <div class="stepper">
+      ${steps.map(s => `
+        <div class="step ${w.step === s.n ? 'active' : ''} ${s.done ? 'done' : ''}" onclick="wizardStep(${s.n})">
+          <div class="step-num">${s.done ? '✓' : s.n}</div>
+          <div class="step-text">${s.label}<small>${s.desc}</small></div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="card">
+      ${w.step === 1 ? wizardStep1(d) : ''}
+      ${w.step === 2 ? wizardStep2(d) : ''}
+      ${w.step === 3 ? wizardStep3(d) : ''}
+      ${w.step === 4 ? wizardStep4(d) : ''}
+    </div>
+    <div class="flex gap-2 mt-4" style="justify-content:flex-end">
+      ${w.step > 1 ? `<button class="btn btn-ghost" onclick="wizardStep(${w.step - 1})">السابق</button>` : ''}
+      ${w.step < 4 ? `<button class="btn btn-primary" onclick="wizardNext()">التالي</button>` : ''}
+      <button class="btn btn-success" onclick="saveWizard()">${I.check} حفظ الشحنة</button>
+    </div>
+  `;
+}
+
+function wizardStep1(d) {
+  return `
+    <h3 style="margin-bottom:16px;font-size:16px;font-weight:800">المرحلة الأولى: فتح الملف</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>رقم UCR <span class="req">*</span></label>
+        <input type="text" value="${esc(d.ucr)}" maxlength="14" placeholder="14 رقم بالضبط" oninput="wizardSet('ucr', this.value.replace(/\D/g,'').slice(0,14))">
+        <div class="field-hint">14 رقمًا بالضبط — معرف فريد لملف الشحنة</div>
+      </div>
+      <div class="form-group">
+        <label>تاريخ فتح الملف <span class="req">*</span></label>
+        <input type="date" value="${esc(d.fileDate)}" oninput="wizardSet('fileDate', this.value)">
+      </div>
+      <div class="form-group">
+        <label>اسم العميل <span class="req">*</span></label>
+        <select onchange="wizardSet('client', this.value)">
+          <option value="">اختر العميل</option>
+          ${CLIENTS.map(c => `<option ${d.client === c ? 'selected' : ''}>${c}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+  `;
+}
+
+function wizardStep2(d) {
+  const needs = NEEDS126.includes(d.customsSystem);
+  return `
+    <h3 style="margin-bottom:16px;font-size:16px;font-weight:800">المرحلة الثانية: رقم 46 — الشهادة الجمركية والشحن</h3>
+    ${needs ? `<div class="alert alert-danger">${I.alert}<div>هذا النظام الجمركي يتطلب <strong>استمارة 126 ك م</strong> — قفل إلزامي على إغلاق الشحنة حتى تأكيد الاستمارة</div></div>` : ''}
+    <div class="form-grid">
+      <div class="form-group"><label>رقم الشهادة (رقم 46) <span class="req">*</span></label><input type="text" value="${esc(d.certNumber)}" oninput="wizardSet('certNumber', this.value)" placeholder="46/2026/001"><div class="field-hint">الرقم الأساسي للشحنة</div></div>
+      <div class="form-group"><label>تاريخ الشهادة <span class="req">*</span></label><input type="date" value="${esc(d.certDate)}" oninput="wizardSet('certDate', this.value)"><div class="field-hint">يُبنى عليه حساب مدد المتابعة</div></div>
+      <div class="form-group"><label>وكيل الشحن</label><select onchange="wizardSet('agent', this.value)"><option value="">بدون وكيل</option>${AGENTS.map(a => `<option ${d.agent === a ? 'selected' : ''}>${a}</option>`).join('')}</select><div class="field-hint">عند اختياره تُوجه المطالبة المالية على اسمه</div></div>
+      <div class="form-group"><label>التوكيل الملاحي / وسيلة النقل</label><select onchange="wizardSet('agency', this.value)"><option value="">—</option>${AGENCIES.map(a => `<option ${d.agency === a ? 'selected' : ''}>${a}</option>`).join('')}</select></div>
+      <div class="form-group"><label>رقم إذن الشحن</label><input type="text" value="${esc(d.permit)}" oninput="wizardSet('permit', this.value)" placeholder="بوصلة 54321"></div>
+      <div class="form-group"><label>رقم فاتورة العميل</label><input type="text" value="${esc(d.clientInvoice)}" oninput="wizardSet('clientInvoice', this.value)" placeholder="INV-2026-001"></div>
+      <div class="form-group"><label>ميناء الشحن</label><select onchange="wizardSet('port', this.value)"><option value="">اختر الميناء</option>${PORTS.map(p => `<option ${d.port === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
+      <div class="form-group"><label>دولة الاستيراد</label><select onchange="wizardSet('country', this.value)"><option value="">اختر الدولة</option>${COUNTRIES.map(c => `<option ${d.country === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+      <div class="form-group full"><label>وصف البضاعة</label><input type="text" value="${esc(d.goods)}" oninput="wizardSet('goods', this.value)" placeholder="أدوات صحية - 5 طن"></div>
+      <div class="form-group"><label>النظام الجمركي</label><select onchange="wizardSet('customsSystem', this.value);renderContent()"><option value="">اختر النظام</option>${CUSTOMS_SYSTEMS.map(c => `<option ${d.customsSystem === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+      <div class="form-group"><label>نوع الشحن</label><select onchange="wizardSet('shippingType', this.value)"><option value="">اختر النوع</option>${SHIPPING_TYPES.map(t => `<option ${d.shippingType === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div class="form-group"><label>عدد الحاويات / العربيات</label><input type="text" value="${esc(d.containers)}" oninput="wizardSet('containers', this.value)" placeholder="2 حاوية 40 قدم"></div>
+      <div class="form-group"><label>المستخلص</label><select onchange="wizardSet('broker', this.value)"><option value="">اختر المستخلص</option>${BROKERS.map(b => `<option ${d.broker === b ? 'selected' : ''}>${b}</option>`).join('')}</select></div>
+      <div class="form-group"><label>تاريخ التحميل</label><input type="date" value="${esc(d.loadingDate)}" oninput="wizardSet('loadingDate', this.value)"></div>
+      <div class="form-group full"><label>ملاحظات العميل</label><textarea oninput="wizardSet('clientNotes', this.value)" placeholder="ملاحظات تظهر في تقرير متابعة العميل">${esc(d.clientNotes)}</textarea></div>
+    </div>
+  `;
+}
+
+function wizardStep3(d) {
+  return `
+    <h3 style="margin-bottom:16px;font-size:16px;font-weight:800">المرحلة الثالثة: شهادة المنشأ والزراعة والبوليصة</h3>
+    <div class="alert alert-info">${I.alert}<div>هذه المرحلة مرنة — يمكن إدخالها قبل استكمال كافة بيانات المرحلة الثانية</div></div>
+    <h4 style="margin:16px 0 10px;font-size:14px;font-weight:800;color:var(--navy)">شهادة المنشأ</h4>
+    <div class="form-grid">
+      <div class="form-group"><label>الرقم</label><input type="text" value="${esc(d.originCert?.number||'')}" oninput="wizardSetNested('originCert','number',this.value)"></div>
+      <div class="form-group"><label>التاريخ</label><input type="date" value="${esc(d.originCert?.date||'')}" oninput="wizardSetNested('originCert','date',this.value)"></div>
+    </div>
+    <h4 style="margin:20px 0 10px;font-size:14px;font-weight:800;color:var(--navy)">الشهادة الزراعية</h4>
+    <div class="form-grid">
+      <div class="form-group"><label>الرقم</label><input type="text" value="${esc(d.agriCert?.number||'')}" oninput="wizardSetNested('agriCert','number',this.value)"></div>
+      <div class="form-group"><label>التاريخ</label><input type="date" value="${esc(d.agriCert?.date||'')}" oninput="wizardSetNested('agriCert','date',this.value)"></div>
+    </div>
+    <h4 style="margin:20px 0 10px;font-size:14px;font-weight:800;color:var(--navy)">بوليصة الشحن</h4>
+    <div class="form-grid">
+      <div class="form-group"><label>رقم البوليصة</label><input type="text" value="${esc(d.billOfLading?.number||'')}" oninput="wizardSetNested('billOfLading','number',this.value)"></div>
+      <div class="form-group full"><label>بيانات البوليصة</label><textarea oninput="wizardSetNested('billOfLading','data',this.value)">${esc(d.billOfLading?.data||'')}</textarea></div>
+    </div>
+  `;
+}
+
+function wizardStep4(d) {
+  const st = stageComplete(d);
+  const canClose = st.all && !needs126Confirm(d);
+  return `
+    <h3 style="margin-bottom:16px;font-size:16px;font-weight:800">المرحلة الرابعة: اعتماد الصورة الضوئية (إغلاق الشهادة)</h3>
+    ${!st.all ? `<div class="alert alert-warning">${I.alert}<div>لا يمكن إغلاق الشهادة قبل اكتمال المراحل 1 و2 و3</div></div>` : ''}
+    ${needs126Confirm(d) ? `<div class="alert alert-danger">${I.alert}<div>يجب تأكيد استمارة 126 ك م أولاً من شاشة المتابعات قبل إغلاق الشهادة</div></div>` : ''}
+    <div class="form-grid">
+      <div class="form-group full">
+        <label class="check"><input type="checkbox" ${d.photocopyApproved ? 'checked' : ''} onchange="wizardSet('photocopyApproved', this.checked); renderContent();"><span>تأكيد اعتماد الصورة الضوئية للشهادة الجمركية</span></label>
+      </div>
+      ${d.photocopyApproved ? `
+        <div class="form-group"><label>تاريخ الاعتماد <span class="req">*</span></label><input type="date" value="${esc(d.photocopyDate || todayISO())}" oninput="wizardSet('photocopyDate', this.value)"></div>
+      ` : ''}
+    </div>
+    ${!canClose && d.photocopyApproved ? `<div class="alert alert-warning mt-4">${I.alert}<div>الشروط غير مكتملة للإغلاق — سيتم الحفظ كمسودة</div></div>` : ''}
+  `;
+}
+
+function saveWizard() {
+  const w = state.wizard, d = w.data;
+  if (!/^\d{14}$/.test(d.ucr)) { toast('رقم UCR يجب أن يكون 14 رقمًا بالضبط', 'error'); return; }
+  if (db.shipments.some(s => s.ucr === d.ucr && s.id !== w.editId)) { toast('رقم UCR مستخدم بالفعل', 'error'); return; }
+  if (!d.client) { toast('اسم العميل مطلوب', 'error'); return; }
+  if (!d.fileDate) { toast('تاريخ فتح الملف مطلوب', 'error'); return; }
+
+  d.form126Required = requiresForm126(d);
+
+  if (d.photocopyApproved) {
+    const st = stageComplete(d);
+    if (!st.all) { toast('لا يمكن إغلاق الشهادة قبل اكتمال المراحل 1-3', 'error'); return; }
+    if (needs126Confirm(d)) { toast('يجب تأكيد استمارة 126 ك م قبل الإغلاق', 'error'); return; }
+    if (!d.photocopyDate) { toast('تاريخ اعتماد الصورة الضوئية مطلوب', 'error'); return; }
+    d.status = 'closed';
+  } else {
+    d.status = 'open';
+  }
+
+  if (w.editId) {
+    const idx = db.shipments.findIndex(s => s.id === w.editId);
+    if (idx >= 0) { d.id = w.editId; d.createdAt = db.shipments[idx].createdAt; db.shipments[idx] = d; }
+    toast('تم تحديث الشحنة بنجاح');
+  } else {
+    d.id = uid(); d.createdAt = todayISO();
+    db.shipments.push(d);
+    toast('تم حفظ الشحنة بنجاح');
+  }
+  saveDB();
+  state.wizard = null;
+  state.view = 'shipments';
+  render();
+}
+
+// ==================== SHIPMENT DETAIL ====================
+function viewShipment(id) { state.detailId = id; state.view = 'shipment-detail'; window.scrollTo(0,0); render(); }
+
+function detailItem(label, value) {
+  const has = value !== null && value !== undefined && value !== '';
+  return `<div class="detail-item"><div class="label">${label}</div><div class="value ${has ? '' : 'empty-val'}">${has ? esc(value) : 'غير محدد'}</div></div>`;
+}
+
+function viewShipmentDetail() {
+  const s = getShipment(state.detailId);
+  if (!s) { nav('shipments'); return ''; }
+  const st = stageComplete(s);
+  return `
+    <div class="section-head">
+      <div><h2>شحنة ${esc(s.certNumber || '—')}</h2><p class="text-sm text-muted">${esc(s.client)} — ${esc(s.country || '')}</p></div>
+      <div class="flex gap-2">
+        <button class="btn btn-ghost" onclick="nav('shipments')">رجوع</button>
+        <button class="btn btn-dark" onclick="editShipment('${s.id}')">${I.edit} تعديل</button>
+        <button class="btn btn-danger" onclick="deleteShipment('${s.id}')">${I.trash}</button>
+      </div>
+    </div>
+    ${needs126Confirm(s) ? `
+      <div class="alert alert-danger">${I.alert}
+        <div style="flex:1"><strong>قفل إلزامي — استمارة 126 ك م</strong><div style="font-size:13px;font-weight:500;margin-top:2px">هذه الشحنة تتطلب تأكيد استمارة 126 ك م قبل الإغلاق النهائي</div></div>
+        <button class="btn btn-sm btn-danger" onclick="confirmForm126('${s.id}')">تأكيد الاستمارة</button>
+      </div>
+    ` : ''}
+    <div class="card mb-4">
+      <div class="card-title">${I.shipments} المرحلة 1 — فتح الملف</div>
+      <div class="detail-grid">
+        ${detailItem('رقم UCR', s.ucr)}
+        ${detailItem('تاريخ فتح الملف', fmtDate(s.fileDate))}
+        ${detailItem('اسم العميل', s.client)}
+      </div>
+    </div>
+    <div class="card mb-4">
+      <div class="card-title">${I.report} المرحلة 2 — رقم 46 (الشهادة الجمركية)</div>
+      <div class="detail-grid">
+        ${detailItem('رقم الشهادة', s.certNumber)}
+        ${detailItem('تاريخ الشهادة', fmtDate(s.certDate))}
+        ${detailItem('وكيل الشحن', s.agent || '—')}
+        ${detailItem('التوكيل الملاحي', s.agency)}
+        ${detailItem('رقم إذن الشحن', s.permit)}
+        ${detailItem('رقم فاتورة العميل', s.clientInvoice)}
+        ${detailItem('ميناء الشحن', s.port)}
+        ${detailItem('دولة الاستيراد', s.country)}
+        ${detailItem('النظام الجمركي', s.customsSystem)}
+        ${detailItem('نوع الشحن', s.shippingType)}
+        ${detailItem('عدد الحاويات', s.containers)}
+        ${detailItem('المستخلص', s.broker)}
+        ${detailItem('تاريخ التحميل', fmtDate(s.loadingDate))}
+        ${detailItem('وصف البضاعة', s.goods)}
+        ${detailItem('ملاحظات العميل', s.clientNotes)}
+      </div>
+    </div>
+    <div class="card mb-4">
+      <div class="card-title">${I.check_circle} المرحلة 3 — شهادة المنشأ والزراعة والبوليصة</div>
+      <div class="detail-grid">
+        ${detailItem('شهادة المنشأ — الرقم', s.originCert?.number)}
+        ${detailItem('شهادة المنشأ — التاريخ', fmtDate(s.originCert?.date))}
+        ${detailItem('الشهادة الزراعية — الرقم', s.agriCert?.number)}
+        ${detailItem('الشهادة الزراعية — التاريخ', fmtDate(s.agriCert?.date))}
+        ${detailItem('بوليصة الشحن — الرقم', s.billOfLading?.number)}
+        ${detailItem('بوليصة الشحن — البيانات', s.billOfLading?.data)}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">${I.clock} المرحلة 4 — اعتماد الصورة الضوئية</div>
+      <div class="detail-grid">
+        ${detailItem('الحالة', s.photocopyApproved ? '✅ معتمدة' : '⏳ غير معتمدة')}
+        ${detailItem('تاريخ الاعتماد', fmtDate(s.photocopyDate))}
+      </div>
+      ${!s.photocopyApproved && st.all && !needs126Confirm(s) ? `
+        <div class="mt-4"><button class="btn btn-success" onclick="approvePhotocopy('${s.id}')">${I.check} اعتماد الصورة الضوئية وإغلاق الشهادة</button></div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function deleteShipment(id) {
+  if (!confirm('هل أنت متأكد من حذف هذه الشحنة؟')) return;
+  db.shipments = db.shipments.filter(s => s.id !== id);
+  saveDB(); toast('تم حذف الشحنة'); nav('shipments');
+}
+
+function confirmForm126(id) {
+  const s = getShipment(id);
+  if (!s) return;
+  s.form126Confirmed = true;
+  saveDB(); toast('تم تأكيد استمارة 126 ك م'); render();
+}
+
+function approvePhotocopy(id) {
+  const s = getShipment(id);
+  if (!s) return;
+  const st = stageComplete(s);
+  if (!st.all) { toast('المراحل 1-3 غير مكتملة', 'error'); return; }
+  if (needs126Confirm(s)) { toast('يجب تأكيد استمارة 126 أولاً', 'error'); return; }
+  s.photocopyApproved = true;
+  s.photocopyDate = todayISO();
+  s.status = 'closed';
+  saveDB(); toast('تم اعتماد الصورة الضوئية وإغلاق الشهادة'); render();
+}
+
+// ==================== FOLLOWUPS ====================
+function viewFollowups() {
+  const origin = getOriginFollowups();
+  const photo = getPhotocopyFollowups();
+  const form126 = get126Followups();
+  return `
+    <div class="section-head"><div><h2>المتابعات التشغيلية</h2><p class="text-sm text-muted">3 شاشات متابعة تلقائية للشحنات</p></div></div>
+    <div class="tabs">
+      <button class="tab ${state.followTab === 'origin' ? 'active' : ''}" onclick="setFollowTab('origin')">${I.calendar} متابعة المنشأ والزراعة${origin.length ? `<span class="count">${origin.length}</span>` : ''}</button>
+      <button class="tab ${state.followTab === 'photo' ? 'active' : ''}" onclick="setFollowTab('photo')">${I.clock} متابعة الصور الضوئية${photo.length ? `<span class="count">${photo.length}</span>` : ''}</button>
+      <button class="tab ${state.followTab === '126' ? 'active' : ''}" onclick="setFollowTab('126')">${I.alert} متابعة استمارة 126${form126.length ? `<span class="count">${form126.length}</span>` : ''}</button>
+    </div>
+    ${state.followTab === 'origin' ? followupList(origin, 'origin') : ''}
+    ${state.followTab === 'photo' ? followupList(photo, 'photo') : ''}
+    ${state.followTab === '126' ? followupList(form126, '126') : ''}
+  `;
+}
+
+function setFollowTab(t) { state.followTab = t; renderContent(); }
+
+function followupList(list, type) {
+  if (!list.length) return `<div class="card">${emptyState('لا توجد متابعات نشطة', 'جميع الشحنات ضمن المدد المسموحة', I.check_circle)}</div>`;
+  const cfg = {
+    origin: { title: 'متابعة شهادات المنشأ والزراعة', desc: 'تظهر الشحنات بعد 3 أيام من تاريخ فتح الشهادة في حال عدم استكمال شهادة المنشأ والزراعة', icon: I.calendar },
+    photo: { title: 'متابعة اعتماد الصور الضوئية', desc: 'تظهر الشحنات بعد 9 أيام من تاريخ فتح الشهادة إذا لم يتم اعتماد الصورة الضوئية', icon: I.clock },
+    '126': { title: 'متابعة استمارة 126 ك م', desc: 'الشحنات التي تتطلب تأكيد الاستمارة — قفل إلزامي على الإغلاق', icon: I.alert }
+  }[type];
+  return `
+    <div class="card">
+      <div class="card-title">${cfg.icon} ${cfg.title}</div>
+      <p class="text-sm text-muted mb-4">${cfg.desc}</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>رقم الشهادة</th><th>العميل</th><th>تاريخ الشهادة</th><th>المدة</th><th>الإجراء</th></tr></thead>
+          <tbody>
+            ${list.map(s => `
+              <tr>
+                <td><strong>${esc(s.certNumber)}</strong></td>
+                <td>${esc(s.client)}</td>
+                <td>${fmtDate(s.certDate)}</td>
+                <td><span class="badge badge-warning">${daysSince(s.certDate)} يوم</span></td>
+                <td>
+                  ${type === '126'
+                    ? `<button class="btn btn-sm btn-danger" onclick="confirmForm126('${s.id}')">${I.check} تأكيد الاستمارة</button>`
+                    : `<button class="btn btn-sm btn-primary" onclick="editShipment('${s.id}')">${I.edit} ${type === 'origin' ? 'إدخال بيانات المنشأ' : 'اعتماد الصورة'}</button>`
+                  }
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ==================== STATEMENTS ====================
+function viewStatements() {
+  const list = db.shipments.filter(s => s.agent || (s.statement?.items?.length > 0));
+  return `
+    <div class="section-head"><div><h2>المطالبات المالية</h2><p class="text-sm text-muted">المطالبات المرتبطة بشحنات الصادر — توجيه تلقائي لوكيل الشحن</p></div></div>
+    ${list.length ? `
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-wrap" style="border:none">
+          <table>
+            <thead><tr><th>رقم الشهادة</th><th>المطلوب من السادة (الوكيل)</th><th>الخاص بالعميل</th><th>عدد البنود</th><th>الإجمالي</th><th></th></tr></thead>
+            <tbody>
+              ${list.map(s => {
+                const items = s.statement?.items || [];
+                const total = items.reduce((sum, i) => sum + (Number(i.amount)||0), 0);
+                return `<tr>
+                  <td><strong>${esc(s.certNumber)}</strong></td>
+                  <td>${s.agent ? esc(s.agent) : '<span class="text-muted">—</span>'}</td>
+                  <td>${esc(s.client)}</td>
+                  <td>${items.length}</td>
+                  <td><strong>${fmtMoney(total)}</strong></td>
+                  <td><button class="btn btn-sm btn-primary" onclick="openStatement('${s.id}')">${I.edit} إدارة</button></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ` : `<div class="card">${emptyState('لا توجد مطالبات', 'أضف وكيل شحن للشحنات لإنشاء مطالبات تلقائية', I.statements)}</div>`}
+  `;
+}
+
+function openStatement(id) {
+  const s = getShipment(id);
+  if (!s) return;
+  const overlay = document.getElementById('modalOverlay');
+  overlay.innerHTML = `
+    <div class="modal">
+      <div class="modal-header">
+        <h3>مطالبة مالية — ${esc(s.certNumber)}</h3>
+        <button class="btn btn-icon" onclick="closeModal()">${I.close}</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-info" style="margin-bottom:16px">
+          ${I.statements}
+          <div>
+            <div><strong>المطلوب من السادة:</strong> ${esc(s.agent || '—')}</div>
+            <div><strong>الخاص بالعميل:</strong> ${esc(s.client)}</div>
+            <div><strong>رقم الشهادة:</strong> ${esc(s.certNumber)}</div>
+          </div>
+        </div>
+        <div id="statementItems"></div>
+        <button class="btn btn-ghost mt-3" onclick="addStatementItem('${s.id}')">${I.plus} إضافة خدمة</button>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closeModal(); toast('تم حفظ المطالبة')">حفظ وإغلاق</button>
+      </div>
+    </div>
+  `;
+  overlay.classList.add('show');
+  renderStatementItems(id);
+}
+
+function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
+
+function renderStatementItems(shipmentId) {
+  const s = getShipment(shipmentId);
+  if (!s) return;
+  const items = s.statement?.items || [];
+  const el = document.getElementById('statementItems');
+  if (!el) return;
+  if (!items.length) {
+    el.innerHTML = '<p class="text-sm text-muted" style="text-align:center;padding:20px">لا توجد خدمات بعد — اضغط "إضافة خدمة"</p>';
+    return;
+  }
+  el.innerHTML = items.map((item, idx) => `
+    <div style="padding:14px;background:var(--bg);border-radius:10px;margin-bottom:10px;border:1px solid var(--border)">
+      <div class="form-grid" style="gap:10px">
+        <div class="form-group" style="grid-column:1/-1"><label>اسم الخدمة</label><input type="text" value="${esc(item.name)}" oninput="updateItem('${shipmentId}',${idx},'name',this.value)"></div>
+        <div class="form-group"><label>القيمة (ج.م)</label><input type="number" value="${item.amount||0}" oninput="updateItem('${shipmentId}',${idx},'amount',this.value)"></div>
+        <div class="form-group full" style="justify-content:center"><label class="check" style="margin-top:20px"><input type="checkbox" ${item.isTax ? 'checked' : ''} onchange="updateItem('${shipmentId}',${idx},'isTax',this.checked);renderStatementItems('${shipmentId}')"><span>خدمة ضريبية</span></label></div>
+        ${item.isTax ? `<div class="form-group full"><label>رقم الفاتورة الإلكترونية</label><input type="text" value="${esc(item.eInvoice||'')}" oninput="updateItem('${shipmentId}',${idx},'eInvoice',this.value)" placeholder="EINV-2026-XXXX"></div>` : ''}
+      </div>
+      <div class="flex gap-2 mt-3" style="justify-content:flex-end"><button class="btn btn-sm btn-danger" onclick="removeItem('${shipmentId}',${idx})">${I.trash} حذف</button></div>
+    </div>
+  `).join('');
+}
+
+function addStatementItem(shipmentId) {
+  const s = getShipment(shipmentId);
+  if (!s.statement) s.statement = { items: [] };
+  s.statement.items.push({ id: uid(), name: '', amount: 0, isTax: false, eInvoice: '' });
+  saveDB(); renderStatementItems(shipmentId);
+}
+
+function updateItem(shipmentId, idx, field, value) {
+  const s = getShipment(shipmentId);
+  s.statement.items[idx][field] = field === 'amount' ? Number(value) : value;
+  saveDB();
+}
+
+function removeItem(shipmentId, idx) {
+  const s = getShipment(shipmentId);
+  s.statement.items.splice(idx, 1);
+  saveDB(); renderStatementItems(shipmentId); toast('تم حذف الخدمة');
+}
+
+// ==================== TAX REPORT ====================
+function viewTaxReport() {
+  const taxItems = [];
+  db.shipments.forEach(s => (s.statement?.items || []).forEach(item => { if (item.isTax) taxItems.push({ shipment: s, item }); }));
+  const total = taxItems.reduce((sum, t) => sum + (Number(t.item.amount)||0), 0);
+  return `
+    <div class="section-head">
+      <div><h2>تقرير المطالبات الضريبية</h2><p class="text-sm text-muted">الخدمات المعلمة كضريبية مع أرقام الفواتير الإلكترونية</p></div>
+      <button class="btn btn-ghost" onclick="window.print()">🖨️ طباعة</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">${I.tax}</div><div class="stat-value">${taxItems.length}</div><div class="stat-label">عدد الخدمات الضريبية</div></div>
+      <div class="stat-card green"><div class="stat-icon green">${I.statements}</div><div class="stat-value" style="font-size:22px">${fmtMoney(total)}</div><div class="stat-label">إجمالي القيمة</div></div>
+    </div>
+    ${taxItems.length ? `
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-wrap" style="border:none">
+          <table>
+            <thead><tr><th>رقم الشهادة</th><th>العميل / الوكيل</th><th>اسم الخدمة</th><th>القيمة</th><th>رقم الفاتورة الإلكترونية</th><th>التاريخ</th></tr></thead>
+            <tbody>
+              ${taxItems.map(t => `
+                <tr>
+                  <td><strong>${esc(t.shipment.certNumber)}</strong></td>
+                  <td>${esc(t.shipment.agent ? t.shipment.agent + ' / ' + t.shipment.client : t.shipment.client)}</td>
+                  <td>${esc(t.item.name)}</td>
+                  <td><strong>${fmtMoney(t.item.amount)}</strong></td>
+                  <td><span class="badge badge-info">${esc(t.item.eInvoice || '—')}</span></td>
+                  <td>${fmtDate(t.shipment.certDate)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ` : `<div class="card">${emptyState('لا توجد خدمات ضريبية', 'قم بتعليم الخدمات كضريبية من شاشة المطالبات المالية', I.tax)}</div>`}
+  `;
+}
+
+// ==================== TRACKING REPORT (13 columns) ====================
+function certStatus(cert) {
+  if (!cert || !cert.number) return '<span class="badge badge-muted">—</span>';
+  return `<span class="badge badge-success">${esc(cert.number)} ${fmtDate(cert.date)}</span>`;
+}
+
+function viewTrackingReport() {
+  return `
+    <div class="section-head">
+      <div><h2>تقرير متابعة شحنات الصادر</h2><p class="text-sm text-muted">13 عمود — التقرير الشامل للشحنات</p></div>
+      <button class="btn btn-ghost" onclick="window.print()">🖨️ طباعة</button>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="table-wrap" style="border:none">
+        <table>
+          <thead><tr>
+            <th>م</th><th>العميل / الوكيل</th><th>النوع</th><th>رقم الشهادة</th><th>تاريخ الشهادة</th>
+            <th>رقم فاتورة العميل</th><th>وصف البضاعة</th><th>ميناء الشحن</th><th>دولة الاستيراد</th>
+            <th>رقم إذن الشحن</th><th>منشأ</th><th>زراعة</th><th>صورة ضوئية</th><th>ملاحظات</th>
+          </tr></thead>
+          <tbody>
+            ${db.shipments.length ? db.shipments.map((s, i) => `
+              <tr>
+                <td>${i+1}</td>
+                <td>${esc(s.agent ? s.agent + ' / ' + s.client : s.client)}</td>
+                <td><span class="badge badge-info">صادر</span></td>
+                <td><strong>${esc(s.certNumber)}</strong></td>
+                <td>${fmtDate(s.certDate)}</td>
+                <td>${esc(s.clientInvoice || '—')}</td>
+                <td>${esc(s.goods || '—')}</td>
+                <td>${esc(s.port || '—')}</td>
+                <td>${esc(s.country || '—')}</td>
+                <td>${esc(s.permit || '—')}</td>
+                <td>${certStatus(s.originCert)}</td>
+                <td>${certStatus(s.agriCert)}</td>
+                <td>${s.photocopyApproved ? `<span class="badge badge-success">معتمد ${fmtDate(s.photocopyDate)}</span>` : '<span class="badge badge-muted">—</span>'}</td>
+                <td class="text-sm">${esc(s.clientNotes || '—')}</td>
+              </tr>
+            `).join('') : `<tr><td colspan="14" style="text-align:center;padding:40px" class="text-muted">لا توجد شحنات</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ==================== INIT ====================
+render();
+</script>
+</body>
+</html>
